@@ -1,6 +1,29 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Wintermute is a self-hosted AI assistant for small local LLMs, reached over Matrix and Signal, with persistent memory and background workers.
+
+## Rules
+
+This app follows the overcuriousity dev manifest **v2026.11.3**:
+https://github.com/overcuriousity/overcuriousity-dev-manifest/tree/v2026.11.3/manifest
+
+- Language: python. Kind: daemon, with a debug web UI on loopback.
+- Read the manifest files in number order before changing behaviour, security or ops; `51-python.md` holds the Python rules.
+
+## Deviations
+
+| Rule | Deviation | Why | Status |
+|---|---|---|---|
+| PY-09 | YAML configuration (`config.yaml`), no TOML file or `APP__` overrides. | Existing deployments. | accepted |
+| SEC-20 | Network access by default: the update checker runs on start (`update_checker.enabled: true`), and web search falls back to DuckDuckGo when SearXNG is down. | Not changed yet. | planned |
+| SEC-01, SEC-02, SEC-03, SEC-04 | The debug UI (`wintermute/interfaces/static/debug.html`) has inline styles, scripts and handlers, sends no security headers and has no sign-in; it binds to 127.0.0.1. | Not built yet. | planned |
+| INT-03 | `alert()` and `confirm()` in the debug UI. | Not replaced yet. | planned |
+| PY-03 | No strict type check. | Not set up yet. | planned |
+| COD-08 | Test names like `test_daily_default_time`, not sentences. | Not renamed yet. | planned |
+| COD-02 | Section-banner comments (`# ── … ──`) in places. | Not trimmed yet. | planned |
+| PY-07 | No pip-audit or licence check in CI yet. | Not added yet. | planned |
+| OPS-07, OPS-09 | `setup.sh` installs from the network; the release wheelhouse has no `--archive` installer yet. | Not built yet. | planned |
+
 
 ## What is Wintermute
 

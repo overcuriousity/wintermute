@@ -106,7 +106,7 @@ exists but has no visibility.
 
 ### 2c. Weak-model resilience — the benchmark as the headline
 
-`PLAN_WEAK_MODEL_RESILIENCE.md` is fully implemented; nobody can see that from
+The weak-model resilience plan is fully implemented (it is in git history); nobody can see that from
 outside.
 
 - [ ] A reproducible benchmark: N standard tasks × M weak models (3B–8B local
