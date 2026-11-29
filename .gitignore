@@ -34,3 +34,6 @@ build/
 data/MEMORIES.txt
 data/skills/
 data/.git/
+/.claude/
+/.superpowers/
+/docs/superpowers/
